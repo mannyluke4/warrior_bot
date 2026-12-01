@@ -203,3 +203,19 @@ Restarting IB Gateway via IBC (attempt 2)...
   retry attempt 72/72: port 4002 not ready yet, waiting 5s...
 FATAL: IB Gateway did not open port 4002 after 2 restart attempts. Aborting.
 === TRAP: cleanup at Mon Nov 30 02:13:33 MST 2026 ===
+/Users/duffy/warrior_bot_v2/daily_run_v3.sh: line 21: 37775 Terminated: 15          caffeinate -dims -w $$  (wd: ~)
+[v2-ibkr-migration cfa5f67] auto: v3 daily logs 2026-11-30
+ 5 files changed, 429 insertions(+)
+ create mode 100644 logs/2026-11-30_daily.log
+ create mode 100644 logs/cron_2026-11-30.log
+=== Cleanup complete: Mon Nov 30 02:13:38 MST 2026 ===
+[1;31m+==============================================================================
++
++                       **** An error has occurred ****
++
++                     Please look in the diagnostics file 
++                   mentioned above for further information
++
++                           Press enter to continue.
++
++==============================================================================[0m
