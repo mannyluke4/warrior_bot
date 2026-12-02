@@ -204,3 +204,373 @@ Restarting IB Gateway via IBC (attempt 2)...
   retry attempt 72/72: port 4002 not ready yet, waiting 5s...
 FATAL: IB Gateway did not open port 4002 after 2 restart attempts. Aborting.
 === TRAP: cleanup at Wed Dec  2 02:13:33 MST 2026 ===
+/Users/duffy/warrior_bot_v2/daily_run_v3.sh: line 21: 28889 Terminated: 15          caffeinate -dims -w $$  (wd: ~)
+[v2-ibkr-migration 8cc66d6] auto: v3 daily logs 2026-12-02
+ 4 files changed, 444 insertions(+)
+ create mode 100644 logs/2026-12-02_daily.log
+ create mode 100644 logs/cron_2026-12-02.log
+=== Cleanup complete: Wed Dec  2 02:13:37 MST 2026 ===
+[1;32m+
++ IBC terminated by SIGTERM
++
+[1;32m+ GATEWAY 10.50 has finished
++
++==============================================================================[0m
+=== Waking screen ===
+Display wake (caffeinate -u) sent
+Display state: unknown (continuing — caffeinate keeps system awake regardless)
+Persistent caffeinate started (PID: 30339)
+=== V3 Hybrid daily run started: Wed Dec  2 02:20:59 MST 2026 ===
+From github.com:mannyluke4/warrior_bot
+ * branch            v2-ibkr-migration -> FETCH_HEAD
+Already up to date.
+Code version: 8cc66d6 (auto: v3 daily logs 2026-12-02)
+daily_run_v3.sh hash: 2a69a9db48f8eb169651db16aaa93c59  /Users/duffy/warrior_bot_v2/daily_run_v3.sh
+bot_v3_hybrid.py hash: 0d92caee3f0896140382112ff74e1176  /Users/duffy/warrior_bot_v2/bot_v3_hybrid.py
+bot_alpaca_subbot.py hash: a037c0761d9dd5e1d11f33df333ac1d7  /Users/duffy/warrior_bot_v2/bot_alpaca_subbot.py
+alpaca_feed.py hash: 870553116e841aac75c1f8ac28976191  /Users/duffy/warrior_bot_v2/alpaca_feed.py
+sntp: clock_settime: Operation not permitted
++0.003111 +/- 0.077394 time.apple.com 2620:149:a18:3000::31
+NTP sync skipped (non-root)
+System time: Wed Dec  2 09:21:01 UTC 2026
+Pre-flight: checking Python imports...
+V3 Imports OK
+Sub-bot Imports OK
+Killing stale processes...
+Gateway already up on port 4002 — reusing existing session (no kill/restart)
+Waiting for IB Gateway on port 4002...
+Gateway is up on port 4002 (after ~5s)
+Cleaning up stale connections...
+Wiping yesterday's watchlist.txt for a fresh session...
+live_scanner.py retired — engine ibkr_scanner is the sole scan source.
+Starting bot_v3_hybrid.py (IBKR paper execution — squeeze re-enabled 2026-05-26)...
+Bot started (PID: 30387)
+[ENGINE_PUB] TCP listener on 100.79.224.76:9710 (tailnet fan-out — newline-JSON, same stream as the Unix socket)
+[ENGINE_PUB] listening on /tmp/warrior_engine.sock (queue_max=10000)
+BOOT: COLD start (reason=no_marker)
+============================================================
+  WARRIOR BOT V3 — Hybrid (IBKR data + Alpaca execution)
+  Squeeze: OFF
+  MP: OFF
+  MP V2 (Re-Entry): OFF
+  Short: OFF
+  Max entries/day: unlimited
+  Buying power: 85% of 2x margin
+  Port: 4002
+  Risk: 3.5% per trade
+  Starting Equity: $30,000
+  Max Daily Loss: $3,000 (2% of equity, scaling)
+  Windows: 04:00-20:00
+  SQ Target R: 1.5
+============================================================
+⚠️  WARNING: WB_SQUEEZE_ENABLED is OFF — bot will not trade squeezes!
+  Set WB_SQUEEZE_ENABLED=1 in .env or environment to enable.
+
+Pre-flight port check:
+  Port 4002: IN USE
+  Port 7497: free
+  Watchdog: armed (kills bot if main thread frozen >120s)
+Alpaca connected (PAPER)
+Alpaca data client connected (for latency diagnostic / aware-limits)
+📦 Tick flush thread started (every 30s)
+📊 Risk flush thread started (every 60s)
+Using ROTATED engine clientId 28 (a prior scanner wedge rotated off the default 1). See _rotate_engine_client_id.
+Connected: True
+Account: ['DUQ143444']
+Broker: IBKR
+SubscriptionWatchdog: ENABLED
+  ⚠️ ORPHAN POSITION FOUND: FEBO qty=219 (available=219) entry=$1.12 unrealized=$-140.80 value=$103.77
+  → ORPHAN IGNORED: FEBO on WB_ORPHAN_HALT_IGNORE_SYMBOLS — NOT adopting, NOT halting. Bot keeps trading other names; position left at broker for manual handling.
+Account equity: $23,801
+EPL initialized: 1 strategies registered
+
+🔄 CATCHUP SCAN at 04:21:10 ET (first scan — casting wide net)...
+[ENGINE_PUB] TCP client connected from ('100.79.224.76', 58748) (total clients: 1)
+[ENGINE_PUB] TCP client connected from ('100.79.224.76', 58749) (total clients: 2)
+Error 162, reqId 3: Historical Market Data Service error message:API scanner subscription cancelled: 3
+IBKR ERROR 162: Historical Market Data Service error message:API scanner subscription cancelled: 3 (reqId=3, symbol=?)
+Error 162, reqId 4: Historical Market Data Service error message:API scanner subscription cancelled: 4
+IBKR ERROR 162: Historical Market Data Service error message:API scanner subscription cancelled: 4 (reqId=4, symbol=?)
+  Catchup: 42 unique symbols from 3 scanners
+    Catchup: processing 1/42 — ANDD...
+Error 162, reqId 5: Historical Market Data Service error message:API scanner subscription cancelled: 5
+IBKR ERROR 162: Historical Market Data Service error message:API scanner subscription cancelled: 5 (reqId=5, symbol=?)
+Error 10089, reqId 7: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.ANDD BATS/TOP/ALL, contract: Contract(secType='STK', conId=947371992, symbol='ANDD', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='ANDD', tradingClass='ANDD')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.ANDD BATS/TOP/ALL (reqId=7, symbol=ANDD)
+    Catchup: processing 2/42 — ANTD...
+Error 10089, reqId 9: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.ANTD NASDAQ.NMS/TOP/ALL, contract: Contract(secType='STK', conId=947831949, symbol='ANTD', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='ANTD', tradingClass='NMS')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.ANTD NASDAQ.NMS/TOP/ALL (reqId=9, symbol=ANTD)
+  [FMP] ANDD: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/st
+    Catchup: processing 3/42 — ANTZ...
+  [FMP] ANTD: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/st
+Error 10089, reqId 11: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.ANTZ BATS/TOP/ALL, contract: Contract(secType='STK', conId=947424543, symbol='ANTZ', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='ANTZ', tradingClass='ANTZ')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.ANTZ BATS/TOP/ALL (reqId=11, symbol=ANTZ)
+[ENGINE_PUB] dropped 2 disconnected client(s)
+    Catchup: processing 4/42 — BEZ...
+  [FMP] ANTZ: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/st
+Error 10089, reqId 13: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.BEZ BATS/TOP/ALL, contract: Contract(secType='STK', conId=884770011, symbol='BEZ', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='BEZ', tradingClass='BEZ')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.BEZ BATS/TOP/ALL (reqId=13, symbol=BEZ)
+    Catchup: processing 5/42 — BIAF...
+  [FMP] BEZ: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/st
+Error 10089, reqId 15: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.BIAF NASDAQ.SCM/TOP/ALL, contract: Contract(secType='STK', conId=913868564, symbol='BIAF', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='BIAF', tradingClass='SCM')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.BIAF NASDAQ.SCM/TOP/ALL (reqId=15, symbol=BIAF)
+    Catchup: processing 6/42 — BMNR...
+Error 10089, reqId 17: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.BMNR NYSE/TOP/ALL, contract: Contract(secType='STK', conId=785071865, symbol='BMNR', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='BMNR', tradingClass='BMNR')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.BMNR NYSE/TOP/ALL (reqId=17, symbol=BMNR)
+Bot health check passed (still running after 15s, PID: 30387)
+HEALTH_OK: Bot connected at 2026-12-02 09:21:24 UTC
+Starting sub-bot variant A (log: /Users/duffy/warrior_bot_v2/logs/2026-12-02_move_strike_subbot_A.log)...
+  variant A PID: 30471
+Starting sub-bot variant C (log: /Users/duffy/warrior_bot_v2/logs/2026-12-02_move_strike_subbot_C.log)...
+  variant C PID: 30472
+    Catchup: processing 7/42 — BNAI...
+[ENGINE_PUB] client connected (total clients: 1)
+Error 10089, reqId 19: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.BNAI NASDAQ.SCM/TOP/ALL, contract: Contract(secType='STK', conId=837874837, symbol='BNAI', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='BNAI', tradingClass='SCM')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.BNAI NASDAQ.SCM/TOP/ALL (reqId=19, symbol=BNAI)
+    Catchup: processing 8/42 — BTG...
+Error 10089, reqId 21: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.BTG AMEX/TOP/ALL, contract: Contract(secType='STK', conId=48834358, symbol='BTG', exchange='SMART', primaryExchange='AMEX', currency='USD', localSymbol='BTG', tradingClass='BTG')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.BTG AMEX/TOP/ALL (reqId=21, symbol=BTG)
+    Catchup: processing 9/42 — COHX...
+Error 10089, reqId 23: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.COHX BATS/TOP/ALL, contract: Contract(secType='STK', conId=855469779, symbol='COHX', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='COHX', tradingClass='COHX')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.COHX BATS/TOP/ALL (reqId=23, symbol=COHX)
+    Catchup: processing 10/42 — CORD...
+Error 10089, reqId 25: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.CORD BATS/TOP/ALL, contract: Contract(secType='STK', conId=817579032, symbol='CORD', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='CORD', tradingClass='CORD')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.CORD BATS/TOP/ALL (reqId=25, symbol=CORD)
+  [FMP] COHX: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/st
+    Catchup: processing 11/42 — DAMD...
+  [FMP] CORD: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/st
+Error 10089, reqId 27: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.DAMD ARCA/TOP/ALL, contract: Contract(secType='STK', conId=903925423, symbol='DAMD', exchange='SMART', primaryExchange='ARCA', currency='USD', localSymbol='DAMD', tradingClass='DAMD')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.DAMD ARCA/TOP/ALL (reqId=27, symbol=DAMD)
+    Catchup: processing 12/42 — GDHG...
+  [FMP] DAMD: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/st
+Error 10089, reqId 29: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.GDHG NASDAQ.SCM/TOP/ALL, contract: Contract(secType='STK', conId=949789846, symbol='GDHG', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='GDHG', tradingClass='SCM')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.GDHG NASDAQ.SCM/TOP/ALL (reqId=29, symbol=GDHG)
+    Catchup: processing 13/42 — INHD...
+Error 10089, reqId 31: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.INHD NASDAQ.SCM/TOP/ALL, contract: Contract(secType='STK', conId=879173582, symbol='INHD', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='INHD', tradingClass='SCM')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.INHD NASDAQ.SCM/TOP/ALL (reqId=31, symbol=INHD)
+    Catchup: processing 14/42 — IONX...
+Error 10089, reqId 33: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.IONX NASDAQ.NMS/TOP/ALL, contract: Contract(secType='STK', conId=865203876, symbol='IONX', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='IONX', tradingClass='NMS')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.IONX NASDAQ.NMS/TOP/ALL (reqId=33, symbol=IONX)
+    Catchup: processing 15/42 — IREN...
+Error 10089, reqId 35: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.IREN NASDAQ.NMS/TOP/ALL, contract: Contract(secType='STK', conId=526906130, symbol='IREN', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='IREN', tradingClass='NMS')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.IREN NASDAQ.NMS/TOP/ALL (reqId=35, symbol=IREN)
+WARN: variant A crashed within 15s — see logs/2026-12-02_move_strike_subbot_A.log
+  variant B not launched (missing keys)
+  variant C health-check OK (PID 30472)
+Gateway watchdog started (PID: 30514)
+Health watchdog started (detached)
+Watchdog: monitoring bot until 6:05 PM MT / 8:05 PM ET (Wed Dec  2 18:05:00 MST 2026)...
+  Bot runs: morning 7:00-12:00 ET, sleeps 12:00-16:00, evening 16:00-20:00 ET
+    Catchup: processing 16/42 — JEM...
+Error 10089, reqId 37: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.JEM NASDAQ.SCM/TOP/ALL, contract: Contract(secType='STK', conId=900618174, symbol='JEM', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='JEM', tradingClass='SCM')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.JEM NASDAQ.SCM/TOP/ALL (reqId=37, symbol=JEM)
+    Catchup: processing 17/42 — KORU...
+Error 10089, reqId 39: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.KORU ARCA/TOP/ALL, contract: Contract(secType='STK', conId=754315862, symbol='KORU', exchange='SMART', primaryExchange='ARCA', currency='USD', localSymbol='KORU', tradingClass='KORU')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.KORU ARCA/TOP/ALL (reqId=39, symbol=KORU)
+    Catchup: processing 18/42 — LAES...
+Error 10089, reqId 41: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.LAES NASDAQ.NMS/TOP/ALL, contract: Contract(secType='STK', conId=631370187, symbol='LAES', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='LAES', tradingClass='NMS')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.LAES NASDAQ.NMS/TOP/ALL (reqId=41, symbol=LAES)
+    Catchup: processing 19/42 — MSTX...
+Error 10089, reqId 43: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.MSTX NASDAQ.NMS/TOP/ALL, contract: Contract(secType='STK', conId=865203863, symbol='MSTX', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='MSTX', tradingClass='NMS')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.MSTX NASDAQ.NMS/TOP/ALL (reqId=43, symbol=MSTX)
+    Catchup: processing 20/42 — MSTZ...
+Error 10089, reqId 45: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.MSTZ BATS/TOP/ALL, contract: Contract(secType='STK', conId=747326053, symbol='MSTZ', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='MSTZ', tradingClass='MSTZ')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.MSTZ BATS/TOP/ALL (reqId=45, symbol=MSTZ)
+    Catchup: processing 21/42 — MULL...
+Error 10089, reqId 47: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.MULL NASDAQ.NMS/TOP/ALL, contract: Contract(secType='STK', conId=741194660, symbol='MULL', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='MULL', tradingClass='NMS')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.MULL NASDAQ.NMS/TOP/ALL (reqId=47, symbol=MULL)
+    Catchup: processing 22/42 — MUU...
+Error 10089, reqId 49: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.MUU NASDAQ.NMS/TOP/ALL, contract: Contract(secType='STK', conId=734424283, symbol='MUU', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='MUU', tradingClass='NMS')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.MUU NASDAQ.NMS/TOP/ALL (reqId=49, symbol=MUU)
+    Catchup: processing 23/42 — MUZ...
+Error 10089, reqId 51: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.MUZ ARCA/TOP/ALL, contract: Contract(secType='STK', conId=890096123, symbol='MUZ', exchange='SMART', primaryExchange='ARCA', currency='USD', localSymbol='MUZ', tradingClass='MUZ')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.MUZ ARCA/TOP/ALL (reqId=51, symbol=MUZ)
+    Catchup: processing 24/42 — MVLL...
+Error 10089, reqId 53: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.MVLL NASDAQ.NMS/TOP/ALL, contract: Contract(secType='STK', conId=766916326, symbol='MVLL', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='MVLL', tradingClass='NMS')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.MVLL NASDAQ.NMS/TOP/ALL (reqId=53, symbol=MVLL)
+    Catchup: processing 25/42 — NBIL...
+Error 10089, reqId 55: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.NBIL NASDAQ.NMS/TOP/ALL, contract: Contract(secType='STK', conId=820572800, symbol='NBIL', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='NBIL', tradingClass='NMS')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.NBIL NASDAQ.NMS/TOP/ALL (reqId=55, symbol=NBIL)
+    Catchup: processing 26/42 — NFXL...
+Error 10089, reqId 57: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.NFXL NASDAQ.NMS/TOP/ALL, contract: Contract(secType='STK', conId=733168177, symbol='NFXL', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='NFXL', tradingClass='NMS')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.NFXL NASDAQ.NMS/TOP/ALL (reqId=57, symbol=NFXL)
+    Catchup: processing 27/42 — NOK...
+Error 10089, reqId 59: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.NOK NYSE/TOP/ALL, contract: Contract(secType='STK', conId=661513, symbol='NOK', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='NOK', tradingClass='NOK')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.NOK NYSE/TOP/ALL (reqId=59, symbol=NOK)
+    Catchup: processing 28/42 — NVD...
+Error 10089, reqId 61: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.NVD NASDAQ.NMS/TOP/ALL, contract: Contract(secType='STK', conId=739052934, symbol='NVD', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='NVD', tradingClass='NMS')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.NVD NASDAQ.NMS/TOP/ALL (reqId=61, symbol=NVD)
+    Catchup: processing 29/42 — NVDL...
+Error 10089, reqId 63: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.NVDL NASDAQ.NMS/TOP/ALL, contract: Contract(secType='STK', conId=602261424, symbol='NVDL', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='NVDL', tradingClass='NMS')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.NVDL NASDAQ.NMS/TOP/ALL (reqId=63, symbol=NVDL)
+    Catchup: processing 30/42 — NVDQ...
+Error 10089, reqId 65: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.NVDQ BATS/TOP/ALL, contract: Contract(secType='STK', conId=823090609, symbol='NVDQ', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='NVDQ', tradingClass='NVDQ')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.NVDQ BATS/TOP/ALL (reqId=65, symbol=NVDQ)
+    Catchup: processing 31/42 — OMH...
+Error 10089, reqId 67: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.OMH NASDAQ.SCM/TOP/ALL, contract: Contract(secType='STK', conId=918667600, symbol='OMH', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='OMH', tradingClass='SCM')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.OMH NASDAQ.SCM/TOP/ALL (reqId=67, symbol=OMH)
+    Catchup: processing 32/42 — RAM...
+Error 10089, reqId 69: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.RAM BATS/TOP/ALL, contract: Contract(secType='STK', conId=895507567, symbol='RAM', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='RAM', tradingClass='RAM')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.RAM BATS/TOP/ALL (reqId=69, symbol=RAM)
+    Catchup: processing 33/42 — RKT...
+Error 10089, reqId 71: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.RKT NYSE/TOP/ALL, contract: Contract(secType='STK', conId=438058842, symbol='RKT', exchange='SMART', primaryExchange='NYSE', currency='USD', localSymbol='RKT', tradingClass='RKT')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.RKT NYSE/TOP/ALL (reqId=71, symbol=RKT)
+    Catchup: processing 34/42 — SDOT...
+Error 10089, reqId 73: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.SDOT NASDAQ.SCM/TOP/ALL, contract: Contract(secType='STK', conId=886099493, symbol='SDOT', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='SDOT', tradingClass='SCM')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.SDOT NASDAQ.SCM/TOP/ALL (reqId=73, symbol=SDOT)
+[ENGINE_PUB] STATS published=0 dropped=0 clients=1
+    Catchup: processing 35/42 — SKDD...
+Error 10089, reqId 75: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.SKDD NASDAQ.NMS/TOP/ALL, contract: Contract(secType='STK', conId=900743027, symbol='SKDD', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='SKDD', tradingClass='NMS')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.SKDD NASDAQ.NMS/TOP/ALL (reqId=75, symbol=SKDD)
+    Catchup: processing 36/42 — SMX...
+Error 10089, reqId 77: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.SMX NASDAQ.SCM/TOP/ALL, contract: Contract(secType='STK', conId=942504685, symbol='SMX', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='SMX', tradingClass='SCM')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.SMX NASDAQ.SCM/TOP/ALL (reqId=77, symbol=SMX)
+    Catchup: processing 37/42 — SNXX...
+Error 10089, reqId 79: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.SNXX BATS/TOP/ALL, contract: Contract(secType='STK', conId=849555205, symbol='SNXX', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='SNXX', tradingClass='SNXX')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.SNXX BATS/TOP/ALL (reqId=79, symbol=SNXX)
+    Catchup: processing 38/42 — SPCH...
+Error 10089, reqId 81: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.SPCH BATS/TOP/ALL, contract: Contract(secType='STK', conId=891519446, symbol='SPCH', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='SPCH', tradingClass='SPCH')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.SPCH BATS/TOP/ALL (reqId=81, symbol=SPCH)
+    Catchup: processing 39/42 — SSPC...
+Error 10089, reqId 83: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.SSPC BATS/TOP/ALL, contract: Contract(secType='STK', conId=891519449, symbol='SSPC', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='SSPC', tradingClass='SSPC')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.SSPC BATS/TOP/ALL (reqId=83, symbol=SSPC)
+    Catchup: processing 40/42 — TDIC...
+  [FMP] SSPC: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/st
+Error 10089, reqId 85: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.TDIC NASDAQ.SCM/TOP/ALL, contract: Contract(secType='STK', conId=891503358, symbol='TDIC', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='TDIC', tradingClass='SCM')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.TDIC NASDAQ.SCM/TOP/ALL (reqId=85, symbol=TDIC)
+    Catchup: processing 41/42 — TSLL...
+Error 10089, reqId 87: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.TSLL NASDAQ.NMS/TOP/ALL, contract: Contract(secType='STK', conId=578561429, symbol='TSLL', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='TSLL', tradingClass='NMS')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.TSLL NASDAQ.NMS/TOP/ALL (reqId=87, symbol=TSLL)
+    Catchup: processing 42/42 — VGAS...
+Error 10089, reqId 89: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.VGAS NASDAQ.SCM/TOP/ALL, contract: Contract(secType='STK', conId=614233496, symbol='VGAS', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='VGAS', tradingClass='SCM')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.VGAS NASDAQ.SCM/TOP/ALL (reqId=89, symbol=VGAS)
+  Catchup: 30 candidates after filters
+Error 10089, reqId 91: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.ANDD BATS/TOP/ALL, contract: Stock(conId=947371992, symbol='ANDD', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='ANDD', tradingClass='ANDD')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.ANDD BATS/TOP/ALL (reqId=91, symbol=ANDD)
+  [ANDD] HOD/LOD seeded from 7 bars → HOD=8.96 LOD=8.73
+🔥 Seeded ANDD: 1129 ticks → 6 bars, EMA=8.8101 (188 ticks/bar avg)
+✅ Subscribed: ANDD
+Error 10089, reqId 96: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.ANTD NASDAQ.NMS/TOP/ALL, contract: Stock(conId=947831949, symbol='ANTD', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='ANTD', tradingClass='NMS')
+  [float_cache] Cleared 8 stale None entries — will re-attempt lookups
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.ANTD NASDAQ.NMS/TOP/ALL (reqId=96, symbol=ANTD)
+  [ANTD] HOD/LOD seeded from 7 bars → HOD=8.96 LOD=8.74
+🔥 Seeded ANTD: 514 ticks → 7 bars, EMA=8.8196 (73 ticks/bar avg)
+✅ Subscribed: ANTD
+Error 10089, reqId 100: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.ANTZ BATS/TOP/ALL, contract: Stock(conId=947424543, symbol='ANTZ', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='ANTZ', tradingClass='ANTZ')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.ANTZ BATS/TOP/ALL (reqId=100, symbol=ANTZ)
+  [ANTZ] HOD/LOD seeded from 7 bars → HOD=14.91 LOD=14.55
+🔥 Seeded ANTZ: 510 ticks → 4 bars, EMA=14.6496 (127 ticks/bar avg)
+✅ Subscribed: ANTZ
+Error 10089, reqId 104: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.BEZ BATS/TOP/ALL, contract: Stock(conId=884770011, symbol='BEZ', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='BEZ', tradingClass='BEZ')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.BEZ BATS/TOP/ALL (reqId=104, symbol=BEZ)
+  [ath_cache] ANDD: 402 account_delinquent_invoice
+Unable to submit the request because there is an unpaid invoice.
+docu
+  [ath_cache] ANTD: 402 account_delinquent_invoice
+Unable to submit the request because there is an unpaid invoice.
+docu
+  [BEZ] HOD/LOD seeded from 8 bars → HOD=3.4 LOD=3.18
+🔥 Seeded BEZ: 1251 ticks → 7 bars, EMA=3.3700 (178 ticks/bar avg)
+✅ Subscribed: BEZ
+Error 10089, reqId 109: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.BIAF NASDAQ.SCM/TOP/ALL, contract: Stock(conId=913868564, symbol='BIAF', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='BIAF', tradingClass='SCM')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.BIAF NASDAQ.SCM/TOP/ALL (reqId=109, symbol=BIAF)
+  [BIAF] HOD/LOD seeded from 8 bars → HOD=2.6999 LOD=2.36
+🔥 Seeded BIAF: 906 ticks → 7 bars, EMA=2.5090 (129 ticks/bar avg)
+✅ Subscribed: BIAF
+📊 Scanner: 30 new candidates, 5 new subs, 5 total watching
+
+Bot running. Windows: 04:00-20:00 ET. Ctrl+C to stop.
+  TICK AUDIT: ANDD: 0 ticks in last 60s, last_price=$0.00, last_tick_time=never
+  TICK AUDIT: ANTD: 0 ticks in last 60s, last_price=$0.00, last_tick_time=never
+  TICK AUDIT: ANTZ: 0 ticks in last 60s, last_price=$0.00, last_tick_time=never
+  TICK AUDIT: BEZ: 0 ticks in last 60s, last_price=$0.00, last_tick_time=never
+  TICK AUDIT: BIAF: 0 ticks in last 60s, last_price=$0.00, last_tick_time=never
+⚠️ TICK DROUGHT: ANTD — 0 ticks in last audit period. Queued for resubscription (attempt 1/3)...
+⚠️ TICK DROUGHT: ANTZ — 0 ticks in last audit period. Queued for resubscription (attempt 1/3)...
+⚠️ TICK DROUGHT: BIAF — 0 ticks in last audit period. Queued for resubscription (attempt 1/3)...
+⚠️ TICK DROUGHT: ANDD — 0 ticks in last audit period. Queued for resubscription (attempt 1/3)...
+⚠️ TICK DROUGHT: BEZ — 0 ticks in last audit period. Queued for resubscription (attempt 1/3)...
+  [ath_cache] ANTZ: 402 account_delinquent_invoice
+Unable to submit the request because there is an unpaid invoice.
+docu
+  [ath_cache] ANDD: 402 account_delinquent_invoice
+Unable to submit the request because there is an unpaid invoice.
+docu
+  [ath_cache] ANTD: 402 account_delinquent_invoice
+Unable to submit the request because there is an unpaid invoice.
+docu
+  [ath_cache] BEZ: 402 account_delinquent_invoice
+Unable to submit the request because there is an unpaid invoice.
+docu
+  [ath_cache] BIAF: 402 account_delinquent_invoice
+Unable to submit the request because there is an unpaid invoice.
+docu
+  Resubscribed ANTD (inline)
+  → ORPHAN IGNORED (sync): FEBO on WB_ORPHAN_HALT_IGNORE_SYMBOLS — NOT adopting; bot keeps trading. Left at broker for manual handling.
+  ⚠️ ORPHAN POSITION FOUND: FEBO qty=219 (available=219) entry=$1.12 unrealized=$-140.80 value=$103.77
+  → ORPHAN IGNORED: FEBO on WB_ORPHAN_HALT_IGNORE_SYMBOLS — NOT adopting, NOT halting. Bot keeps trading other names; position left at broker for manual handling.
+[TIER] PROMOTE BEZ reason=wave_observing capacity=1/5
+[TIER] PROMOTE ANDD reason=volume_top2 capacity=2/5
+[TIER] STATUS tier1=['ANDD', 'BEZ'] tier2=3 capacity=2/5
+SUBSCRIPTION_AUDIT {"ts":"2026-12-02T04:22:31.303384-05:00","sym":"ANTD","tier":"snapshot","obs_v_5m":52294,"median_v_5m":76574,"ratio_obs_to_median":0.6829,"truth_v_5m":null,"ratio_obs_to_truth":null,"status":"OK","sub_age_sec":0,"contract_exchange":"SMART","contract_primary":"NASDAQ"}
+SUBSCRIPTION_AUDIT {"ts":"2026-12-02T04:22:31.303384-05:00","sym":"ANTZ","tier":"snapshot","obs_v_5m":54126,"median_v_5m":76574,"ratio_obs_to_median":0.7068,"truth_v_5m":null,"ratio_obs_to_truth":null,"status":"OK","sub_age_sec":0,"contract_exchange":"SMART","contract_primary":"BATS"}
+SUBSCRIPTION_AUDIT {"ts":"2026-12-02T04:22:31.303384-05:00","sym":"BIAF","tier":"snapshot","obs_v_5m":76574,"median_v_5m":76574,"ratio_obs_to_median":1.0,"truth_v_5m":null,"ratio_obs_to_truth":null,"status":"OK","sub_age_sec":0,"contract_exchange":"SMART","contract_primary":"NASDAQ"}
+SUBSCRIPTION_AUDIT {"ts":"2026-12-02T04:22:31.303384-05:00","sym":"ANDD","tier":"tick_by_tick","obs_v_5m":186012,"median_v_5m":76574,"ratio_obs_to_median":2.4292,"truth_v_5m":null,"ratio_obs_to_truth":null,"status":"OK","sub_age_sec":0,"contract_exchange":"SMART","contract_primary":"BATS"}
+SUBSCRIPTION_AUDIT {"ts":"2026-12-02T04:22:31.303384-05:00","sym":"BEZ","tier":"tick_by_tick","obs_v_5m":490873,"median_v_5m":76574,"ratio_obs_to_median":6.4104,"truth_v_5m":null,"ratio_obs_to_truth":null,"status":"OK","sub_age_sec":0,"contract_exchange":"SMART","contract_primary":"BATS"}
+Error 300, reqId 96: Can't find EId with tickerId:96
+IBKR ERROR 300: Can't find EId with tickerId:96 (reqId=96, symbol=?)
+Error 10089, reqId 112: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.ANTD NASDAQ.NMS/TOP/ALL, contract: Stock(conId=947831949, symbol='ANTD', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='ANTD', tradingClass='NMS')
+IBKR ERROR 10089: Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details.Delayed market data is available.ANTD NASDAQ.NMS/TOP/ALL (reqId=112, symbol=ANTD)
+Error 10189, reqId 113: Failed to request tick-by-tick data.No market data permissions for AMEX STK. Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details., contract: Stock(conId=884770011, symbol='BEZ', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='BEZ', tradingClass='BEZ')
+IBKR ERROR 10189: Failed to request tick-by-tick data.No market data permissions for AMEX STK. Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details. (reqId=113, symbol=BEZ)
+Error 10189, reqId 114: Failed to request tick-by-tick data.No market data permissions for AMEX STK. Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details., contract: Stock(conId=947371992, symbol='ANDD', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='ANDD', tradingClass='ANDD')
+IBKR ERROR 10189: Failed to request tick-by-tick data.No market data permissions for AMEX STK. Requested market data requires additional subscription for API. See link in 'Market Data Connections' dialog for more details. (reqId=114, symbol=ANDD)
+  [ath_cache] BEZ: 402 account_delinquent_invoice
+Unable to submit the request because there is an unpaid invoice.
+docu
+Error 162, reqId 115: Historical Market Data Service error message:HMDS query returned no data: ANTD@SMART Trades, contract: Stock(conId=947831949, symbol='ANTD', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='ANTD', tradingClass='NMS')
+IBKR ERROR 162: Historical Market Data Service error message:HMDS query returned no data: ANTD@SMART Trades (reqId=115, symbol=ANTD)
+SUBSCRIPTION_AUDIT {"ts":"2026-12-02T04:22:31.303384-05:00","sym":"ANTD","tier":"snapshot","obs_v_5m":52294,"median_v_5m":76574,"ratio_obs_to_median":null,"truth_v_5m":null,"ratio_obs_to_truth":null,"status":"DIRECT_QUERY_OK","sub_age_sec":0,"contract_exchange":"SMART","contract_primary":"NASDAQ","note":"truth_unavailable"}
+Error 162, reqId 116: Historical Market Data Service error message:HMDS query returned no data: ANTZ@SMART Trades, contract: Stock(conId=947424543, symbol='ANTZ', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='ANTZ', tradingClass='ANTZ')
+IBKR ERROR 162: Historical Market Data Service error message:HMDS query returned no data: ANTZ@SMART Trades (reqId=116, symbol=ANTZ)
+SUBSCRIPTION_AUDIT {"ts":"2026-12-02T04:22:31.303384-05:00","sym":"ANTZ","tier":"snapshot","obs_v_5m":54126,"median_v_5m":76574,"ratio_obs_to_median":null,"truth_v_5m":null,"ratio_obs_to_truth":null,"status":"DIRECT_QUERY_OK","sub_age_sec":0,"contract_exchange":"SMART","contract_primary":"BATS","note":"truth_unavailable"}
+Error 162, reqId 117: Historical Market Data Service error message:HMDS query returned no data: BIAF@SMART Trades, contract: Stock(conId=913868564, symbol='BIAF', exchange='SMART', primaryExchange='NASDAQ', currency='USD', localSymbol='BIAF', tradingClass='SCM')
+IBKR ERROR 162: Historical Market Data Service error message:HMDS query returned no data: BIAF@SMART Trades (reqId=117, symbol=BIAF)
+SUBSCRIPTION_AUDIT {"ts":"2026-12-02T04:22:31.303384-05:00","sym":"BIAF","tier":"snapshot","obs_v_5m":76574,"median_v_5m":76574,"ratio_obs_to_median":null,"truth_v_5m":null,"ratio_obs_to_truth":null,"status":"DIRECT_QUERY_OK","sub_age_sec":0,"contract_exchange":"SMART","contract_primary":"NASDAQ","note":"truth_unavailable"}
+  [ath_cache] BIAF: 402 account_delinquent_invoice
+Unable to submit the request because there is an unpaid invoice.
+docu
+Error 162, reqId 118: Historical Market Data Service error message:HMDS query returned no data: ANDD@SMART Trades, contract: Stock(conId=947371992, symbol='ANDD', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='ANDD', tradingClass='ANDD')
+IBKR ERROR 162: Historical Market Data Service error message:HMDS query returned no data: ANDD@SMART Trades (reqId=118, symbol=ANDD)
+SUBSCRIPTION_AUDIT {"ts":"2026-12-02T04:22:31.303384-05:00","sym":"ANDD","tier":"tick_by_tick","obs_v_5m":186012,"median_v_5m":76574,"ratio_obs_to_median":null,"truth_v_5m":null,"ratio_obs_to_truth":null,"status":"DIRECT_QUERY_OK","sub_age_sec":0,"contract_exchange":"SMART","contract_primary":"BATS","note":"truth_unavailable"}
+Error 162, reqId 119: Historical Market Data Service error message:HMDS query returned no data: BEZ@SMART Trades, contract: Stock(conId=884770011, symbol='BEZ', exchange='SMART', primaryExchange='BATS', currency='USD', localSymbol='BEZ', tradingClass='BEZ')
+IBKR ERROR 162: Historical Market Data Service error message:HMDS query returned no data: BEZ@SMART Trades (reqId=119, symbol=BEZ)
+SUBSCRIPTION_AUDIT {"ts":"2026-12-02T04:22:31.303384-05:00","sym":"BEZ","tier":"tick_by_tick","obs_v_5m":490873,"median_v_5m":76574,"ratio_obs_to_median":null,"truth_v_5m":null,"ratio_obs_to_truth":null,"status":"DIRECT_QUERY_OK","sub_age_sec":0,"contract_exchange":"SMART","contract_primary":"BATS","note":"truth_unavailable"}
+  Tick cache: ANDD → +1,129 ticks (total 1,129)
+  Tick cache: ANTD → +514 ticks (total 514)
+  Tick cache: ANTZ → +510 ticks (total 510)
+  Tick cache: BEZ → +1,251 ticks (total 1,251)
+  Tick cache: BIAF → +906 ticks (total 906)
+📦 Tick cache saved: 5 symbols → tick_cache/2026-12-02/
+  [ath_cache] BEZ: 402 account_delinquent_invoice
+Unable to submit the request because there is an unpaid invoice.
+docu
+  [ath_cache] BIAF: 402 account_delinquent_invoice
+Unable to submit the request because there is an unpaid invoice.
+docu
+[04:23:00 ET] ACTIVE | flat | daily=$+0 (0t) | conn=OK | ticks=0 | ANDD:0t/IDLE ANTD:0t/IDLE ANTZ:0t/IDLE BEZ:0t/IDLE BIAF:0t/IDLE
+[04:23:01 ET] ACTIVE | flat | daily=$+0 (0t) | conn=OK | ticks=0 | ANDD:0t/IDLE ANTD:0t/IDLE ANTZ:0t/IDLE BEZ:0t/IDLE BIAF:0t/IDLE
+[TIER] STATUS tier1=['ANDD', 'BEZ'] tier2=3 capacity=2/5
+[ENGINE_PUB] STATS published=0 dropped=0 clients=1
+/Users/duffy/warrior_bot_v2/daily_run_v3.sh: line 649: 30517 Terminated: 15          nohup /bin/zsh ~/warrior_bot_v2/health_watchdog.sh > /dev/null 2>&1
+=== TRAP: cleanup at Wed Dec  2 02:23:15 MST 2026 ===
+
+🛑 SHUTDOWN SIGNAL RECEIVED
+  ⚠️ POSITION OPEN AT SHUTDOWN: FEBO qty=219 P&L=$-140.80
+  *** POSITIONS LEFT OPEN — WILL NEED MANUAL MANAGEMENT ***
+
+============================================================
+  SESSION SUMMARY
+  Momentum Trades: 0
+  Momentum P&L: $+0
+============================================================
