@@ -260,3 +260,70 @@ Watchdog: monitoring bot until 6:05 PM MT / 8:05 PM ET (Wed Dec  2 18:05:00 MST 
   Bot runs: morning 7:00-12:00 ET, sleeps 12:00-16:00, evening 16:00-20:00 ET
 /Users/duffy/warrior_bot_v2/daily_run_v3.sh: line 649: 30517 Terminated: 15          nohup /bin/zsh ~/warrior_bot_v2/health_watchdog.sh > /dev/null 2>&1
 === TRAP: cleanup at Wed Dec  2 02:23:15 MST 2026 ===
+/Users/duffy/warrior_bot_v2/daily_run_v3.sh: line 21: 30339 Terminated: 15          caffeinate -dims -w $$  (wd: ~/warrior_manual)
+/Users/duffy/warrior_bot_v2/daily_run_v3.sh: line 21: 30514 Terminated: 15          ( while true; do
+    sleep 60; if ! python3 -c "import socket; s=socket.socket(); s.settimeout(2); s.connect(('127.0.0.1',$IBKR_PORT)); s.close()" 2> /dev/null; then
+        echo "WARNING: Gateway port $IBKR_PORT dropped at $(date -u '+%Y-%m-%d %H:%M:%S UTC')" >> "$LOG_DIR/gateway_watchdog.log"; echo "WARNING: Gateway port $IBKR_PORT dropped at $(date -u '+%Y-%m-%d %H:%M:%S UTC')";
+    fi;
+done )
+[v2-ibkr-migration 25a2104] auto: v3 daily logs 2026-12-02
+ 7 files changed, 472 insertions(+)
+ create mode 100644 logs/2026-12-02_discovery_gate_observe.jsonl
+ create mode 100644 logs/2026-12-02_move_strike_subbot_A.log
+ create mode 100644 logs/2026-12-02_move_strike_subbot_C.log
+ create mode 100644 logs/bar_stream/2026-12-02_main_bot.jsonl
+=== Cleanup complete: Wed Dec  2 02:23:19 MST 2026 ===
+=== Waking screen ===
+Display wake (caffeinate -u) sent
+Display state: unknown (continuing — caffeinate keeps system awake regardless)
+Persistent caffeinate started (PID: 31008)
+=== V3 Hybrid daily run started: Wed Dec  2 02:25:11 MST 2026 ===
+From github.com:mannyluke4/warrior_bot
+ * branch            v2-ibkr-migration -> FETCH_HEAD
+Already up to date.
+Code version: 25a2104 (auto: v3 daily logs 2026-12-02)
+daily_run_v3.sh hash: 2a69a9db48f8eb169651db16aaa93c59  /Users/duffy/warrior_bot_v2/daily_run_v3.sh
+bot_v3_hybrid.py hash: 0d92caee3f0896140382112ff74e1176  /Users/duffy/warrior_bot_v2/bot_v3_hybrid.py
+bot_alpaca_subbot.py hash: a037c0761d9dd5e1d11f33df333ac1d7  /Users/duffy/warrior_bot_v2/bot_alpaca_subbot.py
+alpaca_feed.py hash: 870553116e841aac75c1f8ac28976191  /Users/duffy/warrior_bot_v2/alpaca_feed.py
+sntp: clock_settime: Operation not permitted
+-0.000633 +/- 0.071424 time.apple.com 2620:149:a18:4000::31
+NTP sync skipped (non-root)
+System time: Wed Dec  2 09:25:12 UTC 2026
+Pre-flight: checking Python imports...
+V3 Imports OK
+Sub-bot Imports OK
+Killing stale processes...
+Gateway already up on port 4002 — reusing existing session (no kill/restart)
+Waiting for IB Gateway on port 4002...
+Gateway is up on port 4002 (after ~5s)
+Cleaning up stale connections...
+Wiping yesterday's watchlist.txt for a fresh session...
+live_scanner.py retired — engine ibkr_scanner is the sole scan source.
+Starting bot_v3_hybrid.py (IBKR paper execution — squeeze re-enabled 2026-05-26)...
+Bot started (PID: 31057)
+Bot health check passed (still running after 15s, PID: 31057)
+HEALTH_OK: Bot connected at 2026-12-02 09:25:35 UTC
+Starting sub-bot variant A (log: /Users/duffy/warrior_bot_v2/logs/2026-12-02_move_strike_subbot_A.log)...
+  variant A PID: 31110
+Starting sub-bot variant C (log: /Users/duffy/warrior_bot_v2/logs/2026-12-02_move_strike_subbot_C.log)...
+  variant C PID: 31111
+WARN: variant A crashed within 15s — see logs/2026-12-02_move_strike_subbot_A.log
+  variant B not launched (missing keys)
+  variant C health-check OK (PID 31111)
+Gateway watchdog started (PID: 31128)
+Health watchdog started (detached)
+Watchdog: monitoring bot until 6:05 PM MT / 8:05 PM ET (Wed Dec  2 18:05:00 MST 2026)...
+  Bot runs: morning 7:00-12:00 ET, sleeps 12:00-16:00, evening 16:00-20:00 ET
+ALERT: bot_v3_hybrid.py died at Wed Dec  2 09:59:00 MST 2026. Auto-restarting in place (attempt 1/10); sub-bots untouched. Check /Users/duffy/warrior_bot_v2/logs/2026-12-02_daily.log.
+Main bot restarted OK (PID: 63064).
+ALERT: bot_v3_hybrid.py died at Wed Dec  2 18:01:25 MST 2026. Auto-restarting in place (attempt 2/10); sub-bots untouched. Check /Users/duffy/warrior_bot_v2/logs/2026-12-02_daily.log.
+WARN: restarted main bot died within 15s — will retry next tick.
+ALERT: bot_v3_hybrid.py died at Wed Dec  2 18:02:40 MST 2026. Auto-restarting in place (attempt 3/10); sub-bots untouched. Check /Users/duffy/warrior_bot_v2/logs/2026-12-02_daily.log.
+WARN: restarted main bot died within 15s — will retry next tick.
+ALERT: bot_v3_hybrid.py died at Wed Dec  2 18:03:55 MST 2026. Auto-restarting in place (attempt 4/10); sub-bots untouched. Check /Users/duffy/warrior_bot_v2/logs/2026-12-02_daily.log.
+WARN: restarted main bot died within 15s — will retry next tick.
+All trading windows closed. Proceeding to shutdown.
+=== Shutting down at Wed Dec  2 18:05:10 MST 2026 ===
+Generating A/B/C daily comparison report...
+Pushing logs...
