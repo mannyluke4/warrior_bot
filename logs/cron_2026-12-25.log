@@ -52,3 +52,15 @@ All trading windows closed. Proceeding to shutdown.
 === Shutting down at Fri Dec 25 18:05:54 MST 2026 ===
 Generating A/B/C daily comparison report...
 Pushing logs...
+[v2-ibkr-migration c4080e2] auto: v3 daily logs 2026-12-25
+ 12 files changed, 47501 insertions(+)
+ create mode 100644 cowork_reports/2026-12-25_abc_daily_report.md
+ create mode 100644 logs/2026-12-25_abc_compare.log
+ create mode 100644 logs/2026-12-25_daily.log
+ create mode 100644 logs/2026-12-25_discovery_gate_observe.jsonl
+ create mode 100644 logs/2026-12-25_move_strike_subbot_A.log
+ create mode 100644 logs/2026-12-25_move_strike_subbot_C.log
+ create mode 100644 logs/2026-12-25_wb_intraday_adder_observe.jsonl
+ create mode 100644 logs/cron_2026-12-25.log
+=== V3 Hybrid daily run complete: Fri Dec 25 18:06:07 MST 2026 ===
+=== TRAP: cleanup at Fri Dec 25 18:06:07 MST 2026 ===
